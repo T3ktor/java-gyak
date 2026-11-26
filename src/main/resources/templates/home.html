@@ -1,20 +1,101 @@
 <!DOCTYPE html>
 <html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Főoldal - Aranyhab Cukrászda</title>
-</head>
+<head th:replace="~{menu :: head('Főoldal - Aranyhab Cukrászda')}"></head>
 <body>
-<div th:replace="~{menu :: menu}"></div>
-<hr>
-<main>
-    <h1>Aranyhab Cukrászda – Főoldal</h1>
-    <p>Üdvözöljük a Cukrászda webalkalmazásban!</p>
-    <div sec:authorize="isAuthenticated()">
-        <p>Bejelentkezve mint: <strong sec:authentication="name"></strong></p>
-    </div>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <section class="hero-section mb-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge badge-award mb-2 px-3 py-2">Hagyomány és kézműves minőség</span>
+                <h1 class="display-5 fw-bold mb-3">Üdvözöljük az Aranyhab Cukrászdában!</h1>
+                <p class="lead mb-4">
+                    Fedezze fel süteménykínálatunkat: klasszikus torták, díjazott különlegességek,
+                    bejglik, teasütemények és mentes finomságok egyetlen modern Spring Boot webalkalmazásban.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-warning fw-semibold px-4" th:href="@{/adatbazis}">Kínálat megtekintése</a>
+                    <a class="btn btn-outline-light px-4" th:href="@{/kapcsolat}">Üzenet küldése</a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <img th:src="@{/images/cake-hero.svg}" alt="Aranyhab Cukrászda Torta" class="img-fluid rounded-4 shadow" style="max-height: 220px;">
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+                <div class="stat-number" th:text="${sutiCount}">0</div>
+                <div class="text-muted">Sütemény fajta</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+                <div class="stat-number" th:text="${arCount}">0</div>
+                <div class="text-muted">Elérhető ár/kiszerelés</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+                <div class="stat-number" th:text="${tartalomCount}">0</div>
+                <div class="text-muted">Mentes jelölés</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+                <div class="stat-number" th:text="${dijazottCount}">0</div>
+                <div class="text-muted">Díjazott torta</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0">Magyarország Tortája díjazott különlegességeink</h2>
+            <a class="btn btn-sm btn-outline-pastry" th:href="@{/adatbazis}">Teljes lista →</a>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-4" th:each="suti : ${kiemeltSutik}">
+                <div class="pastry-card p-3 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h3 class="h5 fw-bold mb-0" th:text="${suti.nev}">Süti neve</h3>
+                            <span class="badge badge-award">Díjazott</span>
+                        </div>
+                        <p class="text-muted small mb-2">Típus: <strong th:text="${suti.tipus}">torta</strong></p>
+                    </div>
+                    <div class="small">
+                        <span th:each="ar : ${suti.arak}" class="badge bg-light text-dark border me-1 mb-1"
+                              th:text="${ar.ertek + ' Ft / ' + ar.egyseg}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pastry-card p-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-8">
+                <h2 class="h5 fw-bold">Mit kínál a webalkalmazás?</h2>
+                <p class="mb-0 text-muted">
+                    Az <strong>Adatbázis</strong> menüben mind a 3 kapcsolódó tábla adatai böngészhetők,
+                    a <strong>Diagram</strong> oldalon Chart.js statisztika látható, a <strong>Kapcsolat</strong>
+                    űrlapon keresztül üzenhet nekünk, a <strong>REST</strong> menüben pedig a JSON API érhető el.
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end" sec:authorize="isAnonymous()">
+                <a class="btn btn-pastry" th:href="@{/login}">Belépés a rendszerbe</a>
+            </div>
+            <div class="col-md-4 text-md-end" sec:authorize="isAuthenticated()">
+                <span class="text-success fw-semibold">Aktív munkamenet: <span sec:authentication="name"></span></span>
+            </div>
+        </div>
+    </section>
 </main>
-<div th:replace="~{menu :: footer}"></div>
+
+<footer th:replace="~{menu :: footer}"></footer>
 </body>
 </html>

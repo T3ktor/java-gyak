@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-label="Cukrászda torta illusztráció">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe7cf"/>
+      <stop offset="100%" stop-color="#f7c8a4"/>
+    </linearGradient>
+    <linearGradient id="cake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c3f2c"/>
+      <stop offset="100%" stop-color="#4d2419"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="260" rx="28" fill="url(#bg)"/>
+  <ellipse cx="180" cy="216" rx="126" ry="18" fill="#ffffff" opacity="0.9"/>
+  <ellipse cx="180" cy="212" rx="110" ry="12" fill="#e8d5c4"/>
+  <rect x="92" y="138" width="176" height="68" rx="14" fill="url(#cake)"/>
+  <rect x="92" y="166" width="176" height="10" fill="#f9d8b6"/>
+  <path d="M92 138 Q112 160 132 140 Q152 162 172 140 Q192 162 212 140 Q232 160 268 142 L268 128 Q268 118 256 118 L104 118 Q92 118 92 128 Z" fill="#fffaf3"/>
+  <rect x="118" y="84" width="124" height="38" rx="10" fill="#9a513a"/>
+  <path d="M118 84 Q136 102 154 85 Q172 103 190 85 Q208 103 226 85 Q236 96 242 84 L242 78 Q242 70 232 70 L128 70 Q118 70 118 78 Z" fill="#fffaf3"/>
+  <circle cx="152" cy="60" r="10" fill="#b83b5e"/>
+  <circle cx="180" cy="54" r="12" fill="#c92a4b"/>
+  <circle cx="208" cy="60" r="10" fill="#b83b5e"/>
+  <path d="M180 42 Q186 28 196 24" stroke="#2f6f44" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="198" cy="24" rx="8" ry="4" fill="#4f9d69" transform="rotate(-20 198 24)"/>
+</svg>

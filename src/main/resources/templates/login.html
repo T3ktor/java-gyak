@@ -1,35 +1,43 @@
 <!DOCTYPE html>
 <html lang="hu" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bejelentkezés - Aranyhab Cukrászda</title>
-</head>
+<head th:replace="~{menu :: head('Bejelentkezés - Aranyhab Cukrászda')}"></head>
 <body>
-<div th:replace="~{menu :: menu}"></div>
-<hr>
-<main>
-    <h1>Bejelentkezés</h1>
-    <div th:if="${param.registered}" style="color: green;">
-        Sikeres regisztráció! Most már bejelentkezhet.
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="pastry-card p-4">
+                <h1 class="h3 fw-bold mb-3 text-center">Bejelentkezés</h1>
+
+                <div th:if="${param.registered}" class="alert alert-success">
+                    Sikeres regisztráció! Most már bejelentkezhet.
+                </div>
+                <div th:if="${param.error}" class="alert alert-danger">
+                    Hibás felhasználónév vagy jelszó!
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Felhasználónév</label>
+                        <input id="username" type="text" name="username" class="form-control" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="password">Jelszó</label>
+                        <input id="password" type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-pastry w-100">Belépés</button>
+                </form>
+
+                <hr class="my-3">
+                <p class="small text-muted text-center mb-0">
+                    Nincs még fiókja? <a th:href="@{/register}">Regisztráljon itt!</a>
+                </p>
+            </div>
+        </div>
     </div>
-    <div th:if="${param.error}" style="color: red;">
-        Hibás felhasználónév vagy jelszó!
-    </div>
-    <form th:action="@{/login}" method="post">
-        <p>
-            <label>Felhasználónév:<br>
-                <input type="text" name="username" required>
-            </label>
-        </p>
-        <p>
-            <label>Jelszó:<br>
-                <input type="password" name="password" required>
-            </label>
-        </p>
-        <button type="submit">Bejelentkezés</button>
-    </form>
 </main>
-<div th:replace="~{menu :: footer}"></div>
+
+<footer th:replace="~{menu :: footer}"></footer>
 </body>
 </html>

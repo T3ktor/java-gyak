@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: head('Adatbázis (3 tábla) - Aranyhab Cukrászda')}"></head>
+<body>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Cukrászda Adatbázis (3 tábla)</h1>
+            <p class="text-muted mb-0">
+                A <code>suti</code>, <code>ar</code> és <code>tartalom</code> táblák adatai Spring Data JPA Repository segítségével.
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <span class="badge bg-dark fs-6" th:text="'Sütik: ' + ${sutiCount}"></span>
+            <span class="badge bg-secondary fs-6" th:text="'Árak: ' + ${arCount}"></span>
+            <span class="badge bg-success fs-6" th:text="'Mentes: ' + ${tartalomCount}"></span>
+        </div>
+    </div>
+
+    <div class="alert alert-light border mb-4 small">
+        <strong>Mentes jelölések magyarázata:</strong>
+        <span class="badge badge-mentes ms-1">G</span> Gluténmentes
+        <span class="badge badge-mentes ms-1">L</span> Laktózmentes
+        <span class="badge badge-mentes ms-1">HC</span> Hozzáadott cukormentes
+        <span class="badge badge-mentes ms-1">Te</span> Tejmentes
+        <span class="badge badge-mentes ms-1">To</span> Tojásmentes
+        <span class="badge badge-mentes ms-1">É</span> Édesítőszerrel készült
+    </div>
+
+    <ul class="nav nav-tabs mb-3" id="dbTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="osszesitett-tab" data-bs-toggle="tab" data-bs-target="#osszesitett" type="button" role="tab">
+                Összekapcsolt kínálat (3 tábla együtt)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="arak-tab" data-bs-toggle="tab" data-bs-target="#arak" type="button" role="tab">
+                Árak tábla (<span th:text="${arCount}"></span>)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tartalom-tab" data-bs-toggle="tab" data-bs-target="#tartalom" type="button" role="tab">
+                Tartalom tábla (<span th:text="${tartalomCount}"></span>)
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="osszesitett" role="tabpanel">
+            <div class="pastry-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle table-pastry mb-0">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sütemény neve</th>
+                            <th>Típus</th>
+                            <th>Díjazott</th>
+                            <th>Árak (<code>ar</code> tábla)</th>
+                            <th>Mentes (<code>tartalom</code> tábla)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="suti : ${sutik}">
+                            <td th:text="${suti.id}">1</td>
+                            <td class="fw-semibold" th:text="${suti.nev}">Név</td>
+                            <td th:text="${suti.tipus}">Típus</td>
+                            <td>
+                                <span th:if="${suti.dijazott}" class="badge badge-award">Díjazott</span>
+                                <span th:unless="${suti.dijazott}" class="text-muted small">–</span>
+                            </td>
+                            <td>
+                                <span th:if="${#lists.isEmpty(suti.arak)}" class="text-muted small">Nincs ár</span>
+                                <span th:each="ar : ${suti.arak}" class="badge bg-light text-dark border me-1 mb-1"
+                                      th:text="${ar.ertek + ' Ft / ' + ar.egyseg}"></span>
+                            </td>
+                            <td>
+                                <span th:if="${#lists.isEmpty(suti.tartalmak)}" class="text-muted small">–</span>
+                                <span th:each="t : ${suti.tartalmak}" class="badge badge-mentes me-1"
+                                      th:text="${t.mentes}"></span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="arak" role="tabpanel">
+            <div class="pastry-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle table-pastry mb-0">
+                        <thead>
+                        <tr>
+                            <th>Ár ID</th>
+                            <th>Süti ID</th>
+                            <th>Sütemény</th>
+                            <th>Érték (Ft)</th>
+                            <th>Egység</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="ar : ${arak}">
+                            <td th:text="${ar.id}"></td>
+                            <td th:text="${ar.sutiid}"></td>
+                            <td th:text="${ar.suti != null ? ar.suti.nev : '-'}"></td>
+                            <td class="fw-semibold" th:text="${ar.ertek + ' Ft'}"></td>
+                            <td th:text="${ar.egyseg}"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tartalom" role="tabpanel">
+            <div class="pastry-card p-3">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle table-pastry mb-0">
+                        <thead>
+                        <tr>
+                            <th>Tartalom ID</th>
+                            <th>Süti ID</th>
+                            <th>Sütemény</th>
+                            <th>Mentes jelölés</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="t : ${tartalmak}">
+                            <td th:text="${t.id}"></td>
+                            <td th:text="${t.sutiid}"></td>
+                            <td th:text="${t.suti != null ? t.suti.nev : '-'}"></td>
+                            <td><span class="badge badge-mentes" th:text="${t.mentes}"></span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{menu :: footer}"></footer>
+</body>
+</html>
