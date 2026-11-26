@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<nav th:fragment="menu" class="navbar">
+    <div class="nav-container">
+        <a class="brand" th:href="@{/}">Aranyhab Cukrászda</a>
+        <div class="nav-links">
+            <a th:href="@{/}">Főoldal</a>
+            <a th:href="@{/adatbazis}">Adatbázis</a>
+            <a th:href="@{/kapcsolat}">Kapcsolat</a>
+            <a th:href="@{/diagram}">Diagram</a>
+            <a th:href="@{/rest}">REST</a>
+
+            <span sec:authorize="isAuthenticated()">
+                <a th:href="@{/uzenetek}">Üzenetek</a>
+            </span>
+
+            <span sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/crud}">CRUD</a>
+            </span>
+
+            <span sec:authorize="isAnonymous()">
+                <a th:href="@{/login}">Login</a>
+                <a th:href="@{/register}">Regisztráció</a>
+            </span>
+
+            <span sec:authorize="isAuthenticated()" class="user-box">
+                <span class="user-badge" sec:authentication="name"></span>
+                <form th:action="@{/logout}" method="post" style="display:inline;">
+                    <button type="submit" class="btn-logout">Kijelentkezés</button>
+                </form>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="site-footer">
+    <p>Készítette: <strong>Kovács Ákos</strong> (Neptun-kód: <strong>FIY9TP</strong>) &copy; 2026 Aranyhab Cukrászda</p>
+</footer>
+
+</body>
+</html>

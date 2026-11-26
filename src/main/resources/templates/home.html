@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Főoldal - Aranyhab Cukrászda</title>
+</head>
+<body>
+<div th:replace="~{menu :: menu}"></div>
+<hr>
+<main>
+    <h1>Aranyhab Cukrászda – Főoldal</h1>
+    <p>Üdvözöljük a Cukrászda webalkalmazásban!</p>
+    <div sec:authorize="isAuthenticated()">
+        <p>Bejelentkezve mint: <strong sec:authentication="name"></strong></p>
+    </div>
+</main>
+<div th:replace="~{menu :: footer}"></div>
+</body>
+</html>

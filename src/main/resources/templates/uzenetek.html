@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üzenetek - Aranyhab Cukrászda</title>
+</head>
+<body>
+<div th:replace="~{menu :: menu}"></div>
+<hr>
+<main>
+    <h1>Beérkezett üzenetek</h1>
+    <p>Ezt az oldalt csak bejelentkezett felhasználók (USER, ADMIN) láthatják.</p>
+    <p>Bejelentkezett felhasználó: <strong sec:authentication="name"></strong></p>
+</main>
+<div th:replace="~{menu :: footer}"></div>
+</body>
+</html>
