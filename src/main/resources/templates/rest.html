@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: head('RESTful API - Aranyhab Cukrászda')}"></head>
+<body>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <div class="mb-4">
+        <h1 class="h2 fw-bold mb-1">RESTful API (<code>/api/sutik</code>)</h1>
+        <p class="text-muted mb-0">
+            JSON alapú REST API a <code>suti</code> táblához (GET, POST, PUT, DELETE), valamint beépített AJAX tesztfelület.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="pastry-card p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Elérhető végpontok</h2>
+                <ul class="list-group list-group-flush small">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><span class="badge bg-success me-2">GET</span>Összes sütemény lekérése</span>
+                        <a th:href="@{/api/sutik}" target="_blank">/api/sutik</a>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span><span class="badge bg-success me-2">GET</span>Egy sütemény lekérése ID alapján</span>
+                        <a th:href="@{/api/sutik/1}" target="_blank">/api/sutik/1</a>
+                    </li>
+                    <li class="list-group-item">
+                        <span class="badge bg-primary me-2">POST</span>Új sütemény létrehozása (<code>/api/sutik</code>)
+                    </li>
+                    <li class="list-group-item">
+                        <span class="badge bg-warning text-dark me-2">PUT</span>Meglévő sütemény módosítása (<code>/api/sutik/{id}</code>)
+                    </li>
+                    <li class="list-group-item">
+                        <span class="badge bg-danger me-2">DELETE</span>Sütemény törlése (<code>/api/sutik/{id}</code>)
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="pastry-card p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">AJAX API Tesztelő (POST / PUT / DELETE)</h2>
+                <form id="restForm" class="row g-2">
+                    <div class="col-md-4">
+                        <label class="form-label small fw-semibold" for="apiId">ID (PUT / DELETE)</label>
+                        <input id="apiId" type="number" class="form-control form-control-sm" placeholder="Üres = POST">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label small fw-semibold" for="apiNev">Sütemény neve</label>
+                        <input id="apiNev" type="text" class="form-control form-control-sm" placeholder="Pl. Málnás pite">
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label small fw-semibold" for="apiTipus">Típus</label>
+                        <input id="apiTipus" type="text" class="form-control form-control-sm" placeholder="Pl. pite">
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end">
+                        <div class="form-check mb-1">
+                            <input id="apiDijazott" type="checkbox" class="form-check-input">
+                            <label class="form-check-label small" for="apiDijazott">Díjazott</label>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex flex-wrap gap-2 mt-3">
+                        <button type="button" class="btn btn-sm btn-success" onclick="loadAll()">GET Lista</button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="sendPost()">POST Új</button>
+                        <button type="button" class="btn btn-sm btn-warning" onclick="sendPut()">PUT Módosít</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="sendDelete()">DELETE Töröl</button>
+                    </div>
+                </form>
+                <div id="apiStatus" class="small mt-2 text-muted"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pastry-card p-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="h5 fw-bold mb-0">Élő adatlista az API-ból</h2>
+            <button type="button" class="btn btn-sm btn-outline-pastry" onclick="loadAll()">Frissítés</button>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle table-pastry mb-0">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Név</th>
+                    <th>Típus</th>
+                    <th>Díjazott</th>
+                </tr>
+                </thead>
+                <tbody id="apiTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{menu :: footer}"></footer>
+
+<script th:inline="javascript">
+    const baseUrl = /*[[@{/api/sutik}]]*/ '/api/sutik';
+
+    async function loadAll() {
+        const res = await fetch(baseUrl);
+        const data = await res.json();
+        const tbody = document.getElementById('apiTableBody');
+        tbody.innerHTML = '';
+        data.slice().reverse().slice(0, 20).forEach(s => {
+            const tr = document.createElement('tr');
+            const tdId = document.createElement('td');
+            tdId.textContent = s.id;
+            const tdNev = document.createElement('td');
+            tdNev.className = 'fw-semibold';
+            tdNev.textContent = s.nev;
+            const tdTipus = document.createElement('td');
+            tdTipus.textContent = s.tipus;
+            const tdDij = document.createElement('td');
+            if (s.dijazott) {
+                const span = document.createElement('span');
+                span.className = 'badge badge-award';
+                span.textContent = 'Díjazott';
+                tdDij.appendChild(span);
+            } else {
+                tdDij.textContent = 'Nem';
+            }
+            tr.append(tdId, tdNev, tdTipus, tdDij);
+            tbody.appendChild(tr);
+        });
+        document.getElementById('apiStatus').textContent = `GET ${baseUrl} -> ${data.length} rekord (legfrissebb 20 megjelenítve).`;
+    }
+
+    async function sendPost() {
+        const payload = {
+            nev: document.getElementById('apiNev').value,
+            tipus: document.getElementById('apiTipus').value,
+            dijazott: document.getElementById('apiDijazott').checked
+        };
+        const res = await fetch(baseUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const created = await res.json();
+        document.getElementById('apiStatus').textContent = `POST sikeres: új ID=${created.id}`;
+        await loadAll();
+    }
+
+    async function sendPut() {
+        const id = document.getElementById('apiId').value;
+        if (!id) { alert('Add meg az ID-t a PUT módosításhoz!'); return; }
+        const payload = {
+            nev: document.getElementById('apiNev').value,
+            tipus: document.getElementById('apiTipus').value,
+            dijazott: document.getElementById('apiDijazott').checked
+        };
+        const res = await fetch(`${baseUrl}/${id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const updated = await res.json();
+        document.getElementById('apiStatus').textContent = `PUT sikeres: ID=${updated.id}`;
+        await loadAll();
+    }
+
+    async function sendDelete() {
+        const id = document.getElementById('apiId').value;
+        if (!id) { alert('Add meg az ID-t a DELETE törléshez!'); return; }
+        const res = await fetch(`${baseUrl}/${id}`, { method: 'DELETE' });
+        document.getElementById('apiStatus').textContent = res.ok ? `DELETE sikeres: ID=${id}` : `Hiba (${res.status})`;
+        await loadAll();
+    }
+
+    loadAll();
+</script>
+</body>
+</html>
