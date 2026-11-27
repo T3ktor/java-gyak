@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: head('Kapcsolat - Aranyhab Cukrászda')}"></head>
+<body>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="pastry-card p-4">
+                <h1 class="h2 fw-bold mb-2">Kapcsolat – Üzenet küldése</h1>
+                <p class="text-muted mb-4">
+                    Kérdése van tortáinkkal vagy egyedi rendeléssel kapcsolatban? Küldjön üzenetet az alábbi űrlapon!
+                </p>
+
+                <div th:if="${siker}" th:text="${siker}" class="alert alert-success"></div>
+
+                <form th:action="@{/kapcsolat}" th:object="${uzenet}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="nev">Név *</label>
+                        <input id="nev" type="text" th:field="*{nev}" class="form-control"
+                               th:classappend="${#fields.hasErrors('nev')} ? ' is-invalid'"
+                               placeholder="Pl. Minta Anna">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nev')}" th:errors="*{nev}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="email">E-mail cím *</label>
+                        <input id="email" type="email" th:field="*{email}" class="form-control"
+                               th:classappend="${#fields.hasErrors('email')} ? ' is-invalid'"
+                               placeholder="anna@example.com">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="targy">Tárgy *</label>
+                        <input id="targy" type="text" th:field="*{targy}" class="form-control"
+                               th:classappend="${#fields.hasErrors('targy')} ? ' is-invalid'"
+                               placeholder="Pl. Torta rendelés érdeklődés">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('targy')}" th:errors="*{targy}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="szoveg">Üzenet *</label>
+                        <textarea id="szoveg" rows="5" th:field="*{szoveg}" class="form-control"
+                                  th:classappend="${#fields.hasErrors('szoveg')} ? ' is-invalid'"
+                                  placeholder="Írja le üzenetét legalább 10 karakterben..."></textarea>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('szoveg')}" th:errors="*{szoveg}"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-pastry px-4">Üzenet küldése</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{menu :: footer}"></footer>
+</body>
+</html>

@@ -5,10 +5,46 @@
 <nav th:replace="~{menu :: menu}"></nav>
 
 <main class="container my-4">
-    <div class="pastry-card p-4">
-        <h1 class="h3 fw-bold mb-2">Beérkezett üzenetek</h1>
-        <p class="text-muted">Ezt az oldalt csak bejelentkezett felhasználók (USER, ADMIN) láthatják. (A 4. lépésben kerül ide az adatbázisból érkező táblázat.)</p>
-        <p class="mb-0">Bejelentkezett felhasználó: <strong sec:authentication="name"></strong></p>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Beérkezett üzenetek</h1>
+            <p class="text-muted mb-0">
+                Fordított időrendben megjelenítve (a legfrissebb üzenet elől).
+            </p>
+        </div>
+        <span class="badge bg-dark fs-6" th:text="'Összesen: ' + ${#lists.size(uzenetek)} + ' db'"></span>
+    </div>
+
+    <div class="pastry-card p-3">
+        <div th:if="${#lists.isEmpty(uzenetek)}" class="alert alert-info mb-0">
+            Még nem érkezett egyetlen üzenet sem. A <a th:href="@{/kapcsolat}">Kapcsolat</a> oldalon küldhet tesztüzenetet.
+        </div>
+
+        <div th:unless="${#lists.isEmpty(uzenetek)}" class="table-responsive">
+            <table class="table table-hover align-middle table-pastry mb-0">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Küldés ideje</th>
+                    <th>Feladó</th>
+                    <th>E-mail</th>
+                    <th>Tárgy</th>
+                    <th>Üzenet</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${uzenetek}">
+                    <td th:text="${u.id}">1</td>
+                    <td class="text-nowrap fw-semibold"
+                        th:text="${#temporals.format(u.kuldesIdeje, 'yyyy-MM-dd HH:mm:ss')}">2026-11-26</td>
+                    <td th:text="${u.nev}">Név</td>
+                    <td th:text="${u.email}">E-mail</td>
+                    <td th:text="${u.targy}">Tárgy</td>
+                    <td th:text="${u.szoveg}">Üzenet szövege</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </main>
 
