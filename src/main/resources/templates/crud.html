@@ -1,14 +1,54 @@
 <!DOCTYPE html>
 <html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
-<head th:replace="~{menu :: head('CRUD - Aranyhab Cukrászda')}"></head>
+<head th:replace="~{menu :: head('CRUD (Admin) - Aranyhab Cukrászda')}"></head>
 <body>
 <nav th:replace="~{menu :: menu}"></nav>
 
 <main class="container my-4">
-    <div class="pastry-card p-4">
-        <h1 class="h3 fw-bold mb-2">Sütemények kezelése (ADMIN CRUD)</h1>
-        <p class="text-muted">Ezt az oldalt kizárólag ADMIN szerepkörű felhasználók láthatják. (Az 5. lépésben kerül ide a teljes CRUD felület.)</p>
-        <p class="mb-0">Admin: <strong sec:authentication="name"></strong></p>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+        <div>
+            <h1 class="h2 fw-bold mb-1">Sütemények kezelése (Admin CRUD)</h1>
+            <p class="text-muted mb-0">
+                A <code>suti</code> tábla rekordjainak létrehozása, megtekintése, módosítása és törlése.
+            </p>
+        </div>
+        <a class="btn btn-pastry" th:href="@{/crud/uj}">+ Új sütemény hozzáadása</a>
+    </div>
+
+    <div th:if="${uzenet}" th:text="${uzenet}" class="alert alert-success"></div>
+
+    <div class="pastry-card p-3">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle table-pastry mb-0">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Sütemény neve</th>
+                    <th>Típus</th>
+                    <th>Díjazott</th>
+                    <th class="text-end">Műveletek</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="suti : ${sutik}">
+                    <td th:text="${suti.id}">1</td>
+                    <td class="fw-semibold" th:text="${suti.nev}">Név</td>
+                    <td th:text="${suti.tipus}">Típus</td>
+                    <td>
+                        <span th:if="${suti.dijazott}" class="badge badge-award">Díjazott</span>
+                        <span th:unless="${suti.dijazott}" class="text-muted small">Nem</span>
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary me-1"
+                           th:href="@{'/crud/edit/' + ${suti.id}}">Módosítás</a>
+                        <a class="btn btn-sm btn-outline-danger"
+                           th:href="@{'/crud/delete/' + ${suti.id}}"
+                           onclick="return confirm('Biztosan törölni szeretné ezt a süteményt?');">Törlés</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </main>
 

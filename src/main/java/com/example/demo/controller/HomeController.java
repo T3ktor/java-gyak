@@ -34,14 +34,4 @@ public class HomeController {
                 .toList());
         return "home";
     }
-
-    @GetMapping("/uzenetek")
-    public String uzenetekPlaceholder() {
-        return "uzenetek";
-    }
-
-    @GetMapping("/crud")
-    public String crudPlaceholder() {
-        return "crud";
-    }
 }

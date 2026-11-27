@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: head('Sütemény módosítása - Aranyhab Cukrászda')}"></head>
+<body>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="pastry-card p-4">
+                <h1 class="h3 fw-bold mb-3">Sütemény módosítása</h1>
+
+                <form th:action="@{/crud/modosit}" th:object="${suti}" method="post" novalidate>
+                    <input type="hidden" th:field="*{id}"/>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="nev">Sütemény neve *</label>
+                        <input id="nev" type="text" th:field="*{nev}" class="form-control"
+                               th:classappend="${#fields.hasErrors('nev')} ? ' is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nev')}" th:errors="*{nev}"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="tipus">Típus *</label>
+                        <input id="tipus" type="text" th:field="*{tipus}" class="form-control"
+                               th:classappend="${#fields.hasErrors('tipus')} ? ' is-invalid'">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('tipus')}" th:errors="*{tipus}"></div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input id="dijazott" type="checkbox" th:field="*{dijazott}" class="form-check-input">
+                        <label class="form-check-label" for="dijazott">Díjazott sütemény</label>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-pastry">Módosítás mentése</button>
+                        <a class="btn btn-outline-secondary" th:href="@{/crud}">Mégse</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{menu :: footer}"></footer>
+</body>
+</html>

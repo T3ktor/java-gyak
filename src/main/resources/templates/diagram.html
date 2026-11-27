@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{menu :: head('Diagram - Aranyhab Cukrászda')}"></head>
+<body>
+<nav th:replace="~{menu :: menu}"></nav>
+
+<main class="container my-4">
+    <div class="mb-4">
+        <h1 class="h2 fw-bold mb-1">Cukrászda Statisztikai Diagramok</h1>
+        <p class="text-muted mb-0">
+            A MySQL adatbázis adatai alapján dinamikusan generált grafikonok a <strong>Chart.js</strong> segítségével.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="pastry-card p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Sütemények száma típusonként (<code>suti</code> tábla)</h2>
+                <canvas id="tipusChart" height="140"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="pastry-card p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">Mentes jelölések megoszlása (<code>tartalom</code> tábla)</h2>
+                <canvas id="mentesChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-8">
+            <div class="pastry-card p-3">
+                <h3 class="h6 fw-bold mb-2">Összesítés típusonként</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Sütemény típusa</th>
+                            <th class="text-end">Darabszám</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${tipusMap}">
+                            <td th:text="${entry.key}">Típus</td>
+                            <td class="text-end fw-semibold" th:text="${entry.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="pastry-card p-3">
+                <h3 class="h6 fw-bold mb-2">Mentes kategóriák darabszáma</h3>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                        <tr>
+                            <th>Jelölés</th>
+                            <th class="text-end">Darabszám</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="entry : ${mentesMap}">
+                            <td><span class="badge badge-mentes" th:text="${entry.key}"></span></td>
+                            <td class="text-end fw-semibold" th:text="${entry.value}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{menu :: footer}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline="javascript">
+    const tipusLabels = /*[[${tipusLabels}]]*/ [];
+    const tipusValues = /*[[${tipusValues}]]*/ [];
+    const mentesLabels = /*[[${mentesLabels}]]*/ [];
+    const mentesValues = /*[[${mentesValues}]]*/ [];
+
+    new Chart(document.getElementById('tipusChart'), {
+        type: 'bar',
+        data: {
+            labels: tipusLabels,
+            datasets: [{
+                label: 'Sütemények száma (db)',
+                data: tipusValues,
+                backgroundColor: '#a4304f',
+                borderColor: '#7a2038',
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0 }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('mentesChart'), {
+        type: 'doughnut',
+        data: {
+            labels: mentesLabels,
+            datasets: [{
+                label: 'Előfordulás (db)',
+                data: mentesValues,
+                backgroundColor: [
+                    '#a4304f', '#c87d55', '#d9a05b', '#4f9d69', '#5d3a2e', '#7c5295'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        }
+    });
+</script>
+</body>
+</html>
